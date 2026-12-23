@@ -92,8 +92,8 @@ class Mueller_System(object):
             for traj in range(n_trajs):
                 x = x0 + 0.
                 for i in range(int(1e8)):
-                    if self.IsInA(x): n_A+=1; break
-                    if self.IsInB(x): n_B+=1; break
+                    if self.IsInA(x[None, :])[0]: n_A+=1; break
+                    if self.IsInB(x[None, :])[0]: n_B+=1; break
                     x = x+self.get_force(x)*dt+np.sqrt(2*eps*dt)*np.random.normal(0,1,x.shape)
             print(n_A,n_B,n_B/(n_A+n_B))
             q.append(n_B/(n_A+n_B))
